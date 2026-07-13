@@ -17,23 +17,10 @@
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
     output   = "",
-    mode     = "preferred",
+    mode     = "5120x1440@240",
     position = "auto",
     scale    = "auto",
 })
-
-local monitors = hl.get_monitors() or {}
-
-for _, m in ipairs(monitors) do
-    if m.description == "Samsung Electric Company Odyssey G93SC HCSX600140" then
-        hl.monitor({
-            output = m.name,
-            mode = "5120x1440@240",
-            position = "auto",
-            scale = "auto",
-        })
-    end
-end
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -222,7 +209,7 @@ hl.config({
 
 hl.config({
     misc = {
-        vrr = 1,
+        vrr = 0,
     }
 })
 
@@ -272,13 +259,84 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd([[sh -c 'grim -g "$(slurp)" - | wl-copy']]))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = 0, action = "toggle" }))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call root toggleVisible"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs ipc call root toggleVisibleBar"))
+
+local gamemode = false
+
+hl.bind(mainMod .. " + SHIFT + G", function()
+    gamemode = not gamemode
+
+    if gamemode then
+        hl.config({
+            animations = {
+                enabled = false,
+            },
+            general = {
+                gaps_in = 0,
+                gaps_out = 0,
+                border_size = 0,
+            },
+            decoration = {
+                rounding = 0,
+                shadow = {
+                    enabled = false,
+                },
+                blur = {
+                    enabled = false,
+                },
+            },
+        })
+
+    else
+        hl.config({
+            animations = {
+                enabled = true,
+            },
+            general = {
+                gaps_in = 5,
+                gaps_out = 20,
+                border_size = 2,
+            },
+            decoration = {
+                rounding = 10,
+                shadow = {
+                    enabled = true,
+                },
+                blur = {
+                    enabled = true,
+                },
+            },
+        })
+
+    end
+end)
+
+hl.bind(mainMod .. " + TAB", function()
+    hl.monitor({
+        output   = "",
+        mode     = "5120x1440@240",
+        position = "auto",
+        scale    = "auto",
+    })
+end)
+
+hl.bind(mainMod .. " + SHIFT + TAB", function()
+    hl.monitor({
+        output   = "",
+        mode     = "2560x1440@240",
+        position = "auto",
+        scale    = "auto",
+    })
+end)
+
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + N", hl.dsp.layout("togglesplit"))    -- dwindle only
 

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
+import ".."
 import "../Containers/" as Con
 
 Scope {
@@ -22,6 +23,8 @@ Scope {
       implicitHeight: 30
       screen: modelData
       surfaceFormat.opaque: false
+
+      visible: Theme.isVisibleBar
 
       mask: Region {
         item: base
