@@ -38,7 +38,7 @@ Rectangle {
       spacing: 0
 
       Repeater {
-        model: 6
+        model: 4
 
         delegate: Item {
           id: delegateRoot
@@ -64,7 +64,7 @@ Rectangle {
             layerRadius: 5
             visible: !bgCon.visible
 
-            onClicked: Hyprland.dispatch("workspace " + (parent.index + 1))
+            onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${parent.index + 1} })`)
           }
 
           Text {

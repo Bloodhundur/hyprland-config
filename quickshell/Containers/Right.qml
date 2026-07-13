@@ -17,7 +17,5 @@ Item {
 			node: Pipewire.defaultAudioSource
 		}
 
-		Wid.Battery {
-		}
 	}
 }
