@@ -7,6 +7,7 @@ yes_all=false
 
 for item in */; do
 	test "$item" = ".git/" && continue
+	test "$item" = "fonts/" && continue
 
 	dest="$HOME/.config/$item"
 
