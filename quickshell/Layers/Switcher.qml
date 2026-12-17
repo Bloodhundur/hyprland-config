@@ -66,11 +66,11 @@ PanelWindow {
 		function increment_cool(x: int) {
 			//if out of bounds upper limit
 			if (switchera.cool+x >= switchera.max_amount+1) {
-				switchera.cool -=x
+				switchera.cool = 1
 			}
 			//same shit but if bounds lower limit
 			else if (switchera.cool+x <= 0) {
-				switchera.cool -=x
+				switchera.cool = switchera.max_amount
 			}
 			//otherwise we apply this shit normally this makes a ring type thingy
 			else {
