@@ -4,9 +4,13 @@ import QtQuick
 import "Layers" as Lay
 
 ShellRoot {
+	Lay.Background {
+	}
   Lay.Cover{
   }
   Lay.Top {
+  }
+  Lay.Switcher{
   }
 
 

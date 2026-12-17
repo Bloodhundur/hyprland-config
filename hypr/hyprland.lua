@@ -9,6 +9,19 @@
 -- Create your files separately and then require them like this:
 -- require("myColors")
 
+-----------------
+--- the ---
+-----------------
+hl.on("hyprland.start", function()
+    hl.exec_cmd("systemctl --user start hyprland-session.target")
+end)
+
+hl.on("hyprland.shutdown", function()
+    os.execute("systemctl --user stop hyprland-session.target && sleep 0.1")
+    -- uses a blocking exec function and sleeps a bit to give things time to close
+    -- you might also want to kill troublesome/crashing non-systemd background services here:
+    -- os.execute("pkill wallpaperthing; systemctl --user stop hyprland-session.target && sleep 0.1")
+end)
 
 ------------------
 ---- MONITORS ----
@@ -17,7 +30,7 @@
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
     output   = "",
-    mode     = "5120x1440@240",
+    mode     = "",
     position = "auto",
     scale    = "auto",
 })
@@ -268,6 +281,7 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = 0, action = "toggle
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call root toggleVisible"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs ipc call root toggleVisibleBar"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("qs ipc call root bgToggle"))
 
 local gamemode = false
 

@@ -8,13 +8,19 @@ Singleton {
 	id: root
 
 	property bool isVisible: false
+	property bool bgToggle: false
 	property bool isVisibleBar: false
+	property string current_background: "../Backgrounds/arch.jpg"
 
 	IpcHandler {
 		target: "root"
 
 		function setVisible(visible: bool): void {
 			root.isVisible = visible
+		}
+
+		function bgToggle(){
+			root.bgToggle = !root.bgToggle
 		}
 
 		function toggleVisible(): void {
