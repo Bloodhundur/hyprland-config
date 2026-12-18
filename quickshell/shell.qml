@@ -4,6 +4,8 @@ import QtQuick
 import "Layers" as Lay
 
 ShellRoot {
+	Lay.Lock{
+	}
 	Lay.Background {
 	}
   Lay.Cover{

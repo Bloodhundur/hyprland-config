@@ -11,6 +11,7 @@ Singleton {
 	property bool bgToggle: false
 	property bool isVisibleBar: false
 	property string current_background: "../Backgrounds/arch.jpg"
+	property bool islocked : false
 
 	IpcHandler {
 		target: "root"
@@ -29,6 +30,10 @@ Singleton {
 
 		function toggleVisibleBar(): void {
 			root.isVisibleBar = !root.isVisibleBar
+		}
+
+		function lock() {
+			root.islocked = true
 		}
 	}
 

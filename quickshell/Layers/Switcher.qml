@@ -6,9 +6,6 @@ import Quickshell.Io
 import ".."
 
 PanelWindow {
-	//mili city blue is so fucking peak
-
-	//start at one cause sed starts at 1
 	property int cool: 1
 	property int max_amount: 0
 	id: switchera
@@ -53,23 +50,9 @@ PanelWindow {
 		}
 	}
 
-	/*Process {
-		id: switch_background
-		running: false
-		workingDirectory: Quickshell.shellDir
-		command: ["sh", "-c", `ls -1 ./Backgrounds/ | sed -n '${switchera.cool}p'`]
-		stdout: StdioCollector {
-			onStreamFinished: {
-				Theme.current_background = "../Backgrounds/" + this.text.trim()
-				switch_background.running = false
-			}
-		}
-	}*/
-
 	onVisibleChanged: {
 		if (Theme.isVisible == false) {
-		//i have no idea why the index needs to be inverted but it does so wtvr idc atp	
-		Theme.current_background = modeltest.get(switchera.cool).sourcetest
+			Theme.current_background = modeltest.get(switchera.cool).sourcetest
 		}
 	}
 
@@ -84,45 +67,45 @@ PanelWindow {
 			}
 		}
 	}
-		function increment_cool(x: int) {
-			//if out of bounds upper limit
-			if (switchera.cool+x >= switchera.max_amount-1) {
-				switchera.cool = 1
-			}
-			//same shit but if bounds lower limit
-			else if (switchera.cool+x <= 0) {
-				switchera.cool = switchera.max_amount-2
-			}
-			//otherwise we apply this shit normally this makes a ring type thingy
-			else {
-				switchera.cool +=x
-			}
-
+	function increment_cool(x: int) {
+		//if out of bounds upper limit
+		if (switchera.cool+x >= switchera.max_amount-1) {
+			switchera.cool = 1
+		}
+		//same shit but if bounds lower limit
+		else if (switchera.cool+x <= 0) {
+			switchera.cool = switchera.max_amount-2
+		}
+		//otherwise we apply this shit normally this makes a ring type thingy
+		else {
+			switchera.cool +=x
 		}
 
-		Rectangle{
-			implicitWidth:850;
-			implicitHeight:450;
-			color: "red"
+	}
 
-			Keys.onLeftPressed:  increment_cool(-1)
-			Keys.onRightPressed: increment_cool(1) 
-			focus: true
+	Rectangle{
+		implicitWidth:850;
+		implicitHeight:450;
+		color: "red"
 
-				Repeater {
-					model: modeltest
+		Keys.onLeftPressed:  increment_cool(-1)
+		Keys.onRightPressed: increment_cool(1) 
+		focus: true
 
-					Rectangle {
-						x: (index - switchera.cool + 1)*850/3
-						width: parent.width/3
-						height: parent.height
-						border.color: focus ? "#0000FF" : "#FF0000"
-						color: "black"
-						Image{
-							source: sourcetest
-							anchors.fill: parent
-						}
-					}
+		Repeater {
+			model: modeltest
+
+			Rectangle {
+				x: (index - switchera.cool + 1)*850/3
+				width: parent.width/3
+				height: parent.height
+				border.color: focus ? "#0000FF" : "#FF0000"
+				color: "black"
+				Image{
+					source: sourcetest
+					anchors.fill: parent
 				}
+			}
 		}
 	}
+}
